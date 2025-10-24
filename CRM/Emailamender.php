@@ -1,5 +1,7 @@
 <?php
 
+use CRM_Emailamender_ExtensionUtil as E;
+
 class CRM_Emailamender {
 
   /**
@@ -137,7 +139,7 @@ class CRM_Emailamender {
       civicrm_api3('Contact', 'create', ['id' => $iContactId]);
     }
     catch (CRM_Core_Exception $e) {
-      CRM_Core_Session::setStatus(ts("Error when correcting email - contact ID $iContactId"), ts('Email Address Corrector'), 'error');
+      CRM_Core_Session::setStatus(E::ts("Error when correcting email - contact ID %1", [1 => $iContactId]), E::ts('Email Address Corrector'), 'error');
       throw $e;
     }
 
@@ -154,7 +156,7 @@ class CRM_Emailamender {
     ));
 
     if ($createActivityOutput['is_error']) {
-      CRM_Core_Session::setStatus(ts("Error when creating activity  - contact ID $iContactId"), ts('Email Address Corrector'), 'error');
+      CRM_Core_Session::setStatus(E::ts("Error when creating activity  - contact ID %1", [1 => $iContactId]), E::ts('Email Address Corrector'), 'error');
       return FALSE;
     }
 

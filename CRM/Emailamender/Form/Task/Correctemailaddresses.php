@@ -1,5 +1,7 @@
 <?php
 
+use CRM_Emailamender_ExtensionUtil as E;
+
 /**
  * Form controller class
  *
@@ -14,7 +16,7 @@ class CRM_Emailamender_Form_Task_Correctemailaddresses extends CRM_Contact_Form_
     $this->addButtons([
       [
         'type' => 'submit',
-        'name' => ts('Correct Email Addresses'),
+        'name' => E::ts('Correct Email Addresses'),
         'isDefault' => TRUE,
       ],
     ]);
@@ -47,7 +49,11 @@ class CRM_Emailamender_Form_Task_Correctemailaddresses extends CRM_Contact_Form_
       }
     }
 
-    CRM_Core_Session::setStatus(ts("Corrected $correctionCount email addresses across $contactCount contacts."));
+    CRM_Core_Session::setStatus(E::ts('Corrected 1 email address.', [
+      'plural' => 'Corrected %count email addresses across %1 contacts.',
+      'count' => $correctionCount,
+      1 => $contactCount,
+    ]));
 
     parent::postProcess();
   }
