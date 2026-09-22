@@ -25,12 +25,12 @@ class CRM_Emailamender_Upgrader extends CRM_Extension_Upgrader_Base {
     }
 
     // Create some defaults
-    $aDomainEquivalents = array(
+    $aDomainEquivalents = [
       'gmail.com'        => 'GMail',
       'googlemail.com'   => 'GMail',
       'gmail.co.uk'      => 'GMail UK',
       'googlemail.co.uk' => 'GMail UK',
-    );
+    ];
     Civi::settings()->set('equivalent_domains', $aDomainEquivalents);
 
     // Check if the setting is now present (as setItem returns void)

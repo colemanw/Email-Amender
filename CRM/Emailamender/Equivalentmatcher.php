@@ -88,7 +88,7 @@ class CRM_Emailamender_Equivalentmatcher {
       if ($contactID) {
         // If we found one, stop looking
         CRM_Core_Error::debug_log_message("emailamender_civicrm_emailProcessorContact: Found equivalent e-mail address $sEmailToTry for $email, with contact ID $contactID");
-        $result = array('contactID' => $contactID, 'action' => CRM_Utils_Mail_Incoming::EMAILPROCESSOR_OVERRIDE);
+        $result = ['contactID' => $contactID, 'action' => CRM_Utils_Mail_Incoming::EMAILPROCESSOR_OVERRIDE];
         return;
       }
     }

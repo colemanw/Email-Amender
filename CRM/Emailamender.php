@@ -142,7 +142,7 @@ class CRM_Emailamender {
     }
 
     // 8. Record the change by an activity.
-    $createActivityOutput = civicrm_api('Activity', 'create', array(
+    $createActivityOutput = civicrm_api('Activity', 'create', [
       'version' => '3',
       'sequential' => '1',
       'activity_type_id' => 'corrected_email_address',
@@ -151,7 +151,7 @@ class CRM_Emailamender {
       'assignee_contact_id' => $iContactId,
       'subject' => "Amended Email from $sRawEmail to $sCleanedEmail",
       'details' => "Amended Email from $sRawEmail to $sCleanedEmail",
-    ));
+    ]);
 
     if ($createActivityOutput['is_error']) {
       CRM_Core_Session::setStatus(ts("Error when creating activity  - contact ID $iContactId"), ts('Email Address Corrector'), 'error');

@@ -31,5 +31,5 @@ function civicrm_api3_email_amender_update_compound_t_l_ds($params) {
 
   Civi::settings()->set('emailamender.compound_top_level_domains', $aEscapedCorrections);
 
-  return civicrm_api3_create_success(array(), $params, 'EmailAmenderCompoundTLDs', 'Update');
+  return civicrm_api3_create_success([], $params, 'EmailAmenderCompoundTLDs', 'Update');
 }
